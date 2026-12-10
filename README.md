@@ -2,7 +2,7 @@
 
 `baton-keycloak` is a connector for [Keycloak](https://www.keycloak.org) built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Keycloak Admin REST API to sync users and groups and to provision accounts and group membership.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -50,14 +50,12 @@ docker run --rm -v $(pwd):/out \
   -e BATON_KEYCLOAK_CLIENT_SECRET="$KEYCLOAK_CLIENT_SECRET" \
   -e BATON_SYNC_SUB_GROUPS=true \
   public.ecr.aws/conductorone/baton-keycloak:latest -f "/out/sync.c1z"
-
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```bash
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-keycloak/cmd/baton-keycloak@main
 
 baton-keycloak \
